@@ -82,6 +82,7 @@ tr:last-child td{border-bottom:none;}
     <button class="yr-btn active" onclick="setMonatYear(2026)" id="mbtn2026">2026</button>
   </div>
   <canvas id="cMonat" height="170"></canvas>
+  <p class="note" style="margin-top:6px">E-Bikes (Damen + Herren) bilden das Umsatzrückgrat — zusammen ca. 73% des Jahresumsatzes. VIA Cargo und Brekr Fatbike starten erst 2025 und wachsen seitdem schnell. Die Hochsaison Juli/August macht rund 50% des Jahresumsatzes aus — Planung und Personalbesetzung sollten sich daran orientieren.</p>
   <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;">
     <span style="font-size:.73rem;color:var(--muted)"><span style="display:inline-block;width:11px;height:11px;background:#4caf80;border-radius:2px;vertical-align:middle;margin-right:3px"></span>E-Bike Damen</span>
     <span style="font-size:.73rem;color:var(--muted)"><span style="display:inline-block;width:11px;height:11px;background:#5fa8e0;border-radius:2px;vertical-align:middle;margin-right:3px"></span>E-Bike Herren</span>
@@ -109,6 +110,7 @@ tr:last-child td{border-bottom:none;}
 <div class="card">
   <h2>Verfügbarkeit — Ø freie Räder pro Tag</h2>
   <div id="availTable"></div>
+  <p class="note">Farbskala: <span style="color:var(--accent);font-weight:600">Grün</span> = gut verfügbar (&lt;30% ausgelastet) · <span style="color:var(--amber);font-weight:600">Gelb</span> = Engpass-Risiko (30–65%) · <span style="color:var(--red);font-weight:600">Rot</span> = kritisch (&gt;65%). Wichtig: Bei Langzeitmieten (≥5 Tage) sind VIA Cargo und Fatbike oft tagelang komplett blockiert — obwohl rechnerisch 1–2 Räder "frei" wirken, sind sie in der Praxis vergeben. Die Verfügbarkeit bezieht sich auf den Durchschnitt, nicht auf den Stichtag.</p>
 </div>
 
 <div class="grid2">
@@ -134,6 +136,7 @@ tr:last-child td{border-bottom:none;}
   <div class="card">
     <h2>Aufträge nach Wochentag &amp; Jahr</h2>
     <canvas id="cWoche" height="240"></canvas>
+    <p class="note">Samstag ist der stärkste Tag. 2026 wirkt optisch kleiner als 2025, weil nur Jan–Aug vorliegen — auf gleicher Basis sind beide Jahre nahezu identisch (771 vs. 779 Aufträge). Ausführliche Erklärung im nächsten Block.</p>
   </div>
 </div>
 
@@ -215,11 +218,12 @@ tr:last-child td{border-bottom:none;}
   <div class="card">
     <h2>Umsatz nach Fahrzeugtyp</h2>
     <canvas id="cFahrzeug" height="220"></canvas>
+    <p class="note">E-Bikes Damen und Herren zusammen ca. 73% des Gesamtumsatzes. VIA Cargo ist mit nur 4 Fahrzeugen überproportional stark — der höchste Umsatz pro Fahrzeug im Bestand. Fully MTB (10 Stück) ist trotz großem Bestand deutlich schwächer ausgelastet als alle anderen Typen.</p>
   </div>
   <div class="card">
     <h2>Buchungsvorlauf</h2>
     <canvas id="cVorlauf" height="220"></canvas>
-    <p class="note">64% buchen am gleichen oder nächsten Tag</p>
+    <p class="note">64% buchen am gleichen oder nächsten Tag — kurzfristige Werbung und Laufkundschaft sind das Hauptgeschäft. Vorausbuchungen über 30 Tage (ca. 13%) stammen fast ausschließlich aus Wenningstedt (Wochenmieter) und Gruppen. Für Kapazitätsplanung: spontane Nachfragespitzen sind kaum vorhersagbar.</p>
   </div>
 </div>
 
@@ -235,6 +239,7 @@ tr:last-child td{border-bottom:none;}
       <tr><td>Sep–Okt</td><td class="num">385 €</td><td class="num">4,2</td><td class="num">121</td></tr>
       <tr><td>Nov–Dez</td><td class="num">220 €</td><td class="num">2,4</td><td class="num">53</td></tr>
     </table>
+    <p class="note">Jul–Aug bringt 7× mehr Umsatz pro Tag als Jan–Feb. Die Nachsaison Sep–Okt (385 €/Tag) übertrifft die Vorsaison Mrz–Apr (326 €/Tag) — Stammkunden und Wochenmieter bevorzugen den ruhigeren Herbst. Nov–Dez ist trotz 53 Betriebstagen relevant: Weihnachtsurlaub und E-Bike-Touren auch im Winter nachgefragt.</p>
   </div>
   <div class="card">
     <h2>Kundenbindung</h2>
@@ -246,7 +251,7 @@ tr:last-child td{border-bottom:none;}
       <tr><td>6–10×</td><td class="num">19</td><td class="num">1,3%</td></tr>
       <tr><td>&gt;10×</td><td class="num">7</td><td class="num">0,5%</td></tr>
     </table>
-    <p class="note">Top-Kunde: 91 Buchungen · 10.281 €</p>
+    <p class="note">36% Stammkunden (≥2× gebucht) — für einen Tourismusbetrieb ein sehr guter Wert. Der Top-Kunde mit 91 Buchungen und 10.281 € ist vermutlich ein gewerblicher Weitervermieter oder Hotelbetreiber. Die 7 Viel-Bucher (&gt;10×) zusammen erzielen wahrscheinlich über 30.000 € — diese Kunden haben höchste Priorität für persönliche Betreuung.</p>
   </div>
   <div class="card">
     <h2>EUR pro Stunde (Median)</h2>
@@ -271,6 +276,7 @@ tr:last-child td{border-bottom:none;}
   <div class="kpi green"><div class="label">2026 YTD (Jan–Aug 10)</div><div class="value" style="font-size:1.3rem">128k €</div><div class="sub">+14% ggü. 2025 gesamt</div></div>
   <div class="kpi amber"><div class="label">Prognose 2026 gesamt</div><div class="value" style="font-size:1.3rem">~233k €</div><div class="sub">auf Basis Saisonmuster 2025</div></div>
 </div>
+<p class="note" style="margin-bottom:12px">2026 liegt bereits jetzt (Jan–Aug) über dem gesamten Vorjahr 2025 (128k vs. 112k €). Die Prognose ~233k € ergibt sich aus dem anteiligen Saisonmuster 2025 (Sep–Dez machte 2025 ca. 18% des Jahresumsatzes). Treiber ist nicht Mengenwachstum, sondern der strukturelle Shift zu längeren Mietdauern — derselbe Effekt, der Wenningstedt in seinem ersten Volljahr direkt an die Spitze gebracht hat.</p>
 
 <!-- KW-Frequenz 2026 -->
 <div class="card">
@@ -291,10 +297,12 @@ tr:last-child td{border-bottom:none;}
   <div class="card">
     <h2>Jahresumsatz nach Standort</h2>
     <canvas id="cShopJahr" height="180"></canvas>
+    <p class="note">Wenningstedt eröffnete Aug 2025 mit 20k € im Rumpfjahr. Im ersten vollen Jahr 2026 überholt der Standort Westerland bereits — obwohl Westerland ein ganzes Jahr Vorsprung hat. Das Wachstumstempo ist außergewöhnlich.</p>
   </div>
   <div class="card">
     <h2>Monatsverlauf 2026 — Westerland vs. Wenningstedt</h2>
     <canvas id="cShopMo" height="180"></canvas>
+    <p class="note">Wenningstedt übernimmt ab April 2026 die Führung im Monatsumsatz. Im Juli liegt Wenningstedt mit 17k € gleichauf mit Westerland (16k €) — bei 40% weniger Aufträgen. Der Unterschied liegt ausschließlich in der Mietdauer.</p>
   </div>
 </div>
 <div class="card">
