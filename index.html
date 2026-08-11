@@ -81,7 +81,7 @@ tr:last-child td{border-bottom:none;}
     <button class="yr-btn" onclick="setMonatYear(2025)" id="mbtn2025">2025</button>
     <button class="yr-btn active" onclick="setMonatYear(2026)" id="mbtn2026">2026</button>
   </div>
-  <canvas id="cMonat" height="220"></canvas>
+  <canvas id="cMonat" height="170"></canvas>
   <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;">
     <span style="font-size:.73rem;color:var(--muted)"><span style="display:inline-block;width:11px;height:11px;background:#4caf80;border-radius:2px;vertical-align:middle;margin-right:3px"></span>E-Bike Damen</span>
     <span style="font-size:.73rem;color:var(--muted)"><span style="display:inline-block;width:11px;height:11px;background:#5fa8e0;border-radius:2px;vertical-align:middle;margin-right:3px"></span>E-Bike Herren</span>
@@ -279,6 +279,40 @@ tr:last-child td{border-bottom:none;}
   <p class="note">Hochsaison KW27–KW33 (Ende Jun – Mitte Aug). KW32 = stärkstes Volumen.</p>
 </div>
 
+<!-- Standortauswertung -->
+<h2 class="section-title">Standortauswertung</h2>
+<div class="kpi-row">
+  <div class="kpi green"><div class="label">Westerland 2026 YTD</div><div class="value">60k €</div><div class="sub">486 Auftr. · Ø 124 €/Auftr.</div></div>
+  <div class="kpi amber"><div class="label">Wenningstedt 2026 YTD</div><div class="value">72k €</div><div class="sub">293 Auftr. · Ø 244 €/Auftr.</div></div>
+  <div class="kpi blue"><div class="label">Wenningstedt eröffnet</div><div class="value">Aug 2025</div><div class="sub">→ 2026 bereits #1 im Umsatz</div></div>
+  <div class="kpi"><div class="label">Hörnum (Partner)</div><div class="value">657 €</div><div class="sub">11 Auftr. 2026 · Kleinstandort</div></div>
+</div>
+<div class="grid2">
+  <div class="card">
+    <h2>Jahresumsatz nach Standort</h2>
+    <canvas id="cShopJahr" height="180"></canvas>
+  </div>
+  <div class="card">
+    <h2>Monatsverlauf 2026 — Westerland vs. Wenningstedt</h2>
+    <canvas id="cShopMo" height="180"></canvas>
+  </div>
+</div>
+<div class="card">
+  <h2>Fahrzeugmix nach Standort (Gesamtumsatz)</h2>
+  <div class="overflow-x">
+  <table>
+    <tr><th>Fahrzeugtyp</th><th class="num">Westerland</th><th class="num">Anteil</th><th class="num">Wenningstedt</th><th class="num">Anteil</th></tr>
+    <tr><td>E-Bike Damen</td><td class="num">78.364 €</td><td class="num">42%</td><td class="num">36.673 €</td><td class="num">40%</td></tr>
+    <tr><td>E-Bike Herren</td><td class="num">72.021 €</td><td class="num">39%</td><td class="num">26.726 €</td><td class="num">29%</td></tr>
+    <tr><td>VIA Cargo</td><td class="num">12.540 €</td><td class="num">7%</td><td class="num" style="color:var(--amber);font-weight:700">12.107 €</td><td class="num" style="color:var(--amber);font-weight:700">13%</td></tr>
+    <tr><td>Brekr Fatbike</td><td class="num">4.326 €</td><td class="num">2%</td><td class="num" style="color:var(--amber);font-weight:700">8.443 €</td><td class="num" style="color:var(--amber);font-weight:700">9%</td></tr>
+    <tr><td>Fiat Topolino</td><td class="num">9.006 €</td><td class="num">5%</td><td class="num">2.870 €</td><td class="num">3%</td></tr>
+    <tr><td>Fully MTB</td><td class="num">5.125 €</td><td class="num">3%</td><td class="num">3.153 €</td><td class="num">3%</td></tr>
+  </table>
+  </div>
+  <p class="note">Wenningstedt bucht relativ mehr VIA Cargo (13% vs. 7%) und Fatbike (9% vs. 2%) — Kunden bevorzugen dort spezielle Fahrzeuge und buchen länger (Ø 244 € vs. 124 €/Auftrag).</p>
+</div>
+
 <!-- Kundenorte + Status -->
 <div class="grid2">
   <div class="card">
@@ -404,12 +438,20 @@ function drawMonat() {
     cats.forEach((val,ci)=>{
       if(val===0) return;
       const bh=ch*(val/maxV);
+      const y=pad.t+ch*(1-stack/maxV)-bh;
       ctx.fillStyle=COLS[ci];ctx.globalAlpha=.83;
-      ctx.fillRect(x,pad.t+ch*(1-stack/maxV)-bh,bww,bh);ctx.globalAlpha=1;
+      ctx.fillRect(x,y,bww,bh);ctx.globalAlpha=1;
+      // Label inside segment if tall enough
+      if(bh>=13){
+        ctx.fillStyle='rgba(255,255,255,0.92)';
+        ctx.font='bold 7px sans-serif';ctx.textAlign='center';
+        const lbl=val>=1000?(val/1000).toFixed(0)+'k':val+'';
+        ctx.fillText(lbl,x+bww/2,y+bh/2+3);
+      }
       stack+=val;
     });
     // Total label on top
-    const topY=pad.t+ch*(1-total/maxV)-4;
+    const topY=pad.t+ch*(1-total/maxV)-3;
     ctx.fillStyle=text;ctx.font='bold 8px sans-serif';ctx.textAlign='center';
     ctx.fillText(total>=1000?(total/1000).toFixed(0)+'k':total,x+bww/2,topY);
   });
@@ -652,7 +694,113 @@ function drawKW(){
   }
 }
 
-function drawAll(){drawMonat();buildDailyTable();drawWoche();drawFahrzeug();drawVorlauf();drawKW();buildAvailTable();}
+// Standort-Daten
+const SHOP_YR_REV = {
+  2024: [32084, 0, 1293],
+  2025: [92169, 20034, 169],
+  2026: [60162, 71583, 657]
+};
+const SHOP_MO_2026_WL = [372,309,2520,6026,10730,9590,16453,12270,1460,432];
+const SHOP_MO_2026_WN = [334,486,6316,4440,10626,13451,17162,16794,966,1008];
+
+function drawShopJahr() {
+  const c = document.getElementById('cShopJahr');
+  if (!c) return;
+  sc(c);
+  const w = c.width/dpr, h = c.height/dpr;
+  const ctx = c.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  const accent=gs('--accent'),amber=gs('--amber'),muted=gs('--muted'),text=gs('--text'),border=gs('--border');
+  const years=[2024,2025,2026];
+  const YMAX=100000;
+  const pad={l:42,r:90,t:20,b:30};
+  const cw=w-pad.l-pad.r, ch=h-pad.t-pad.b;
+  const gw=cw/years.length;
+  [0,25000,50000,75000,100000].forEach(v=>{
+    const y=pad.t+ch*(1-v/YMAX);
+    ctx.strokeStyle=border;ctx.lineWidth=.4;
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();
+    ctx.fillStyle=muted;ctx.font='9px sans-serif';ctx.textAlign='right';
+    ctx.fillText(v>=1000?(v/1000)+'k':v,pad.l-3,y+3);
+  });
+  const barW=gw*0.34;
+  years.forEach((yr,yi)=>{
+    const [wl,wn]=SHOP_YR_REV[yr];
+    const gx=pad.l+yi*gw+gw*0.1;
+    if(wl>0){
+      const bh=ch*(wl/YMAX);
+      ctx.fillStyle=accent;ctx.globalAlpha=0.8;
+      ctx.fillRect(gx,pad.t+ch-bh,barW,bh);ctx.globalAlpha=1;
+      ctx.fillStyle=accent;ctx.font='bold 8px sans-serif';ctx.textAlign='center';
+      ctx.fillText((wl/1000).toFixed(0)+'k',gx+barW/2,pad.t+ch-bh-3);
+    }
+    if(wn>0){
+      const bh=ch*(wn/YMAX);
+      ctx.fillStyle=amber;ctx.globalAlpha=0.8;
+      ctx.fillRect(gx+barW+4,pad.t+ch-bh,barW,bh);ctx.globalAlpha=1;
+      ctx.fillStyle=amber;ctx.font='bold 8px sans-serif';ctx.textAlign='center';
+      ctx.fillText((wn/1000).toFixed(0)+'k',gx+barW+4+barW/2,pad.t+ch-bh-3);
+    }
+    ctx.fillStyle=text;ctx.font='10px sans-serif';ctx.textAlign='center';
+    ctx.fillText(yr,pad.l+yi*gw+gw/2,h-8);
+  });
+  // Legend
+  const lx=w-pad.r+8;
+  ctx.fillStyle=accent;ctx.fillRect(lx,14,10,10);
+  ctx.fillStyle=text;ctx.font='9px sans-serif';ctx.textAlign='left';
+  ctx.fillText('Westerland',lx+13,23);
+  ctx.fillStyle=amber;ctx.fillRect(lx,30,10,10);
+  ctx.fillText('Wenningstedt',lx+13,39);
+}
+
+function drawShopMo() {
+  const c = document.getElementById('cShopMo');
+  if (!c) return;
+  sc(c);
+  const w=c.width/dpr, h=c.height/dpr;
+  const ctx=c.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  const accent=gs('--accent'),amber=gs('--amber'),muted=gs('--muted'),text=gs('--text'),border=gs('--border');
+  const MN=['Jan','Feb','Mrz','Apr','Mai','Jun','Jul','Aug','Sep','Okt'];
+  const YMAX=20000;
+  const pad={l:42,r:90,t:20,b:30};
+  const cw=w-pad.l-pad.r, ch=h-pad.t-pad.b;
+  const gw=cw/MN.length;
+  [0,5000,10000,15000,20000].forEach(v=>{
+    const y=pad.t+ch*(1-v/YMAX);
+    ctx.strokeStyle=border;ctx.lineWidth=.4;
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();
+    ctx.fillStyle=muted;ctx.font='9px sans-serif';ctx.textAlign='right';
+    ctx.fillText(v>=1000?(v/1000)+'k':v,pad.l-3,y+3);
+  });
+  const barW=gw*0.37;
+  MN.forEach((mn,i)=>{
+    const wl=SHOP_MO_2026_WL[i], wn=SHOP_MO_2026_WN[i];
+    const gx=pad.l+i*gw+gw*0.07;
+    if(wl>0){
+      const bh=ch*Math.min(wl/YMAX,1);
+      ctx.fillStyle=accent;ctx.globalAlpha=0.8;
+      ctx.fillRect(gx,pad.t+ch-bh,barW,bh);ctx.globalAlpha=1;
+    }
+    if(wn>0){
+      const bh=ch*Math.min(wn/YMAX,1);
+      ctx.fillStyle=amber;ctx.globalAlpha=0.8;
+      ctx.fillRect(gx+barW+2,pad.t+ch-bh,barW,bh);ctx.globalAlpha=1;
+    }
+    ctx.fillStyle=muted;ctx.font='9px sans-serif';ctx.textAlign='center';
+    ctx.fillText(mn,pad.l+i*gw+gw/2,h-8);
+  });
+  const lx=w-pad.r+8;
+  ctx.fillStyle=accent;ctx.fillRect(lx,14,10,10);
+  ctx.fillStyle=text;ctx.font='9px sans-serif';ctx.textAlign='left';
+  ctx.fillText('Westerland',lx+13,23);
+  ctx.fillStyle=amber;ctx.fillRect(lx,30,10,10);
+  ctx.fillText('Wenningstedt',lx+13,39);
+}
+
+function drawAll(){drawMonat();buildDailyTable();drawWoche();drawFahrzeug();drawVorlauf();drawKW();buildAvailTable();drawShopJahr();drawShopMo();}
 new MutationObserver(()=>{drawAll();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 window.addEventListener('resize',drawAll);
 window.addEventListener('load',drawAll);
