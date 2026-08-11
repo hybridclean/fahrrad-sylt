@@ -59,6 +59,18 @@ tr:last-child td{border-bottom:none;}
 .section-title{font-size:.85rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin:20px 0 10px;}
 </style>
 
+<div id="pwOverlay" style="position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:40px 36px;max-width:340px;width:100%;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.35);">
+    <div style="font-size:2.2rem;margin-bottom:8px">🚲</div>
+    <div style="font-size:1.05rem;font-weight:700;margin-bottom:4px;color:var(--text)">Fahrradverleih Sylt</div>
+    <div style="font-size:.8rem;color:var(--muted);margin-bottom:28px;">Betriebsanalyse — geschützter Bereich</div>
+    <input id="pwInput" type="password" placeholder="Passwort" autocomplete="current-password"
+      style="width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--surface-hi);color:var(--text);font-size:.95rem;margin-bottom:10px;outline:none;box-sizing:border-box;">
+    <button onclick="checkPw()" style="width:100%;padding:11px;border-radius:8px;border:none;background:var(--accent);color:#fff;font-size:.95rem;font-weight:600;cursor:pointer;margin-bottom:8px;letter-spacing:.02em;">Anmelden</button>
+    <div id="pwErr" style="font-size:.8rem;color:var(--red);min-height:1.2em;margin-top:2px;display:none;">Falsches Passwort</div>
+  </div>
+</div>
+
 <div class="header">
   <h1>🚲 Fahrradverleih Sylt — Betriebsanalyse</h1>
   <small>e-vendo Report 10.08.2026 · März 2024 – Oktober 2026</small>
@@ -908,4 +920,27 @@ new MutationObserver(()=>{drawAll();}).observe(document.documentElement,{attribu
 window.addEventListener('resize',drawAll);
 window.addEventListener('load',drawAll);
 drawAll();
+
+// ── Passwortschutz ────────────────────────────────────────────────────────
+const _PW_HASH = '4fcaaa209ab0d47f2d00dba1bb97371298b95f10dea6f7e32638ceb93de505e1';
+async function checkPw() {
+  const val = document.getElementById('pwInput').value;
+  if (!val) return;
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(val));
+  const hex = Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  if (hex === _PW_HASH) {
+    sessionStorage.setItem('frs_ok','1');
+    document.getElementById('pwOverlay').style.display = 'none';
+  } else {
+    const e = document.getElementById('pwErr');
+    e.style.display = 'block';
+    document.getElementById('pwInput').value = '';
+    document.getElementById('pwInput').focus();
+    setTimeout(()=>{ e.style.display='none'; }, 3000);
+  }
+}
+document.getElementById('pwInput').addEventListener('keydown', e=>{ if(e.key==='Enter') checkPw(); });
+if (sessionStorage.getItem('frs_ok')==='1') {
+  document.getElementById('pwOverlay').style.display = 'none';
+}
 </script>
